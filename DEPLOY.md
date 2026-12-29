@@ -2,6 +2,8 @@
 
 > 当前可完成第 1 步。后续步骤须等待与主机架构匹配的签名发行包。以包内 SELF_HOST_INSTALL.md 为准。
 
+使用 [AI 提示词](PROMPTS.md) 时，先确认 HTTPS 域名、首位管理员登录名和密码已在本地准备好。三项确认前不运行命令。创建管理员时，部署者在私有终端无回显输入两次密码，AI 不接触密码。
+
 ### 1　准备独立环境
 
 在 Linux 云主机或支持 Docker Compose v2 的 NAS 上准备空目录和独立持久卷。确认 CPU 架构、可用磁盘、备份位置和团队可访问的 HTTPS 域名。安装工具需要 Bash、GNU coreutils、OpenSSL 3 和 Docker Engine。以下命令仅查询本机，请勿公开输出。
@@ -33,7 +35,7 @@ NAS 上检查目录权限、容器卷和反向代理的网络位置。云主机�
 
 ## English
 
-Only step 1 is available until a signed release ships.
+Before running commands, the assistant must ask for the HTTPS domain, first admin login and local password readiness. Wait for all three answers. Enter the password twice privately at setup. Only step 1 is available until a signed release ships.
 
 1. Use the read-only checks above on a clean Linux host or Docker-capable NAS. Plan dedicated volumes, an HTTPS hostname and separate backups. Keep PostgreSQL internal. The example assumes a host reverse proxy.
 2. Choose an official release for your architecture. Authenticate the signing key independently, verify the signed manifest and all files before executing scripts, then check image IDs. Stop on any mismatch.

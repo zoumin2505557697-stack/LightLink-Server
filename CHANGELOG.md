@@ -2,6 +2,7 @@
 
 ## 部署资料首版 · Documentation preview
 
+- AI 首先确认域名、管理员账号和本地密码准备状态。AI waits for the domain, admin login and local password readiness.
 - 发布中英文部署、备份与升级指引、AI 提示词及 Compose 配置示例。
 - Published bilingual setup and recovery guides, AI prompts and an illustrative Compose configuration.
 

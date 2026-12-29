@@ -6,6 +6,10 @@
 
 > **发布状态**　目前提供部署资料。首个签名服务端安装包尚未发布。请勿将 GitHub 的 Download ZIP 当作安装包，或用第三方同名镜像代替。
 
+### 用 AI 部署
+
+准备好官方签名安装包，复制[首次部署提示词](PROMPTS.md)。AI 会先问 **空间域名、初始管理员账号、密码是否已准备好**。三项缺一就等待。密码只在部署主机的私有终端输入。
+
 | 你的任务 | 从这里开始 |
 | --- | --- |
 | 首次在 NAS 或 Linux 云主机部署 | [部署与验收](DEPLOY.md) |
@@ -25,6 +29,8 @@
 Host your team's messages, files, work cards and schedules on infrastructure you control. One administrator runs the space and maintains backups. Members install the [client](https://www.conveylight.top/en/download/) and join by invitation.
 
 **Documentation preview.** The first signed server bundle is pending. GitHub's source ZIP contains documentation and a configuration example only. Do not install unofficial images.
+
+Give the signed bundle and [first installation prompt](PROMPTS.md) to a trusted assistant. It must ask for the HTTPS domain, first admin login and password readiness before starting. Enter the password only in a private terminal.
 
 [Installation](DEPLOY.md) · [AI prompts](PROMPTS.md) · [Compose example](compose.example.yaml) · [Backup and upgrades](OPERATIONS.md) · [Changes](CHANGELOG.md)
 
