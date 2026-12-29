@@ -1,6 +1,6 @@
 # 部署与验收 · Installation
 
-> 0.1.0-r169 仅适用于 Linux ARM64 空白环境。需要 Docker Buildx 和网络。安装次序以包内 README.md 和 SELF_HOST_INSTALL.md 为准。
+> 0.1.0-r183 仅适用于 Linux ARM64 空白环境。需要 Docker Buildx 和网络。安装次序以包内 README.md 和 SELF_HOST_INSTALL.md 为准。
 
 使用 [AI 提示词](PROMPTS.md) 时，先确认 HTTPS 域名、首位管理员登录名和密码已在本地准备好。三项确认前不运行命令。创建管理员时，部署者在私有终端无回显输入两次密码，AI 不接触密码。
 
@@ -20,12 +20,12 @@ NAS 上检查目录权限、容器卷和反向代理的网络位置。云主机�
 
 ### 2　验签再解压 · Verify before extraction
 
-[安装包 / Bundle](https://www.conveylight.top/get/LightLink-Server-0.1.0-r169-linux-arm64.tar.gz) · [签名 / Signature](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r169/LightLink-Server-0.1.0-r169-linux-arm64.tar.gz.sig) · [公钥 / Public key](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r169/LightLink-Server-v1.pem) · [SHA-256](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r169/SHA256SUMS.txt)
+[安装包 / Bundle](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r183/LightLink-Server-0.1.0-r183-linux-arm64.tar.gz) · [签名 / Signature](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r183/LightLink-Server-0.1.0-r183-linux-arm64.tar.gz.sig) · [公钥 / Public key](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r183/LightLink-Server-v1.pem) · [SHA-256](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r183/SHA256SUMS.txt)
 
-官网提供完整安装包。若改用 GitHub 的六个分段，请在空目录按顺序合并后，再按下文验签。 / Use the full website download or join all six GitHub parts in an empty directory before verification.
+GitHub 提供完整安装包。若改用 GitHub 的六个分段，请在空目录按顺序合并后，再按下文验签。 / Use the full GitHub download or join all six GitHub parts in an empty directory before verification.
 
 ```sh
-cat LightLink-Server-0.1.0-r169-linux-arm64.tar.gz.part0[1-6] > LightLink-Server-0.1.0-r169-linux-arm64.tar.gz
+cat LightLink-Server-0.1.0-r183-linux-arm64.tar.gz.part0[1-6] > LightLink-Server-0.1.0-r183-linux-arm64.tar.gz
 ```
 
 先在[官网](https://www.conveylight.top/download/#server)独立核对公钥指纹。将四个附件放入新目录。以下命令适用于 Linux 和 OpenSSL 3。校验失败立即停止，不要运行任何安装命令。
@@ -36,7 +36,7 @@ Compare the public key SHA-256 with the [official website](https://www.conveylig
 set -e
 test "$(uname -m)" = aarch64
 printf '%s  %s\n' 'e96dfab8c80870de7f6c588b3bcc30bb8885e4499f9f454ab743748c672000c9' 'LightLink-Server-v1.pem' | sha256sum -c -
-file=LightLink-Server-0.1.0-r169-linux-arm64.tar.gz
+file=LightLink-Server-0.1.0-r183-linux-arm64.tar.gz
 openssl pkeyutl -verify -pubin -inkey LightLink-Server-v1.pem -rawin -in "$file" -sigfile "$file.sig"
 sha256sum -c SHA256SUMS.txt
 mkdir lightlink-install

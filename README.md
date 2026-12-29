@@ -4,7 +4,7 @@
 
 [官网](https://www.conveylight.top/) · [客户端下载](https://www.conveylight.top/download/) · [版本发布 / Releases](https://github.com/zoumin2505557697-stack/LightLink-Server/releases)
 
-> **0.1.0-r169 · Linux ARM64**　[下载签名安装包](https://www.conveylight.top/get/LightLink-Server-0.1.0-r169-linux-arm64.tar.gz) · [验签与安装](DEPLOY.md) · [AI 提示词](PROMPTS.md)
+> **0.1.0-r183 · Linux ARM64**　[下载签名安装包](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r183/LightLink-Server-0.1.0-r183-linux-arm64.tar.gz) · [验签与安装](DEPLOY.md) · [AI 提示词](PROMPTS.md)
 >
 > 仅适用于新空间，首次安装需要联网。x86 主机暂不支持。Matrix 聊天组件需单独部署。请勿将 GitHub 自动生成的 Source code 压缩包当作安装包。
 
@@ -30,7 +30,7 @@
 
 Host your team's messages, files, work cards and schedules on infrastructure you control. One administrator runs the space and maintains backups. Members install the [client](https://www.conveylight.top/en/download/) and join by invitation.
 
-**Linux ARM64 · 0.1.0-r169** · [Download](https://www.conveylight.top/get/LightLink-Server-0.1.0-r169-linux-arm64.tar.gz) · [Verify and install](DEPLOY.md). For new spaces only. Initial setup requires internet access. Matrix is separate. No x86 build in this release.
+**Linux ARM64 · 0.1.0-r183** · [Download](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r183/LightLink-Server-0.1.0-r183-linux-arm64.tar.gz) · [Verify and install](DEPLOY.md). For new spaces only. Initial setup requires internet access. Matrix is separate. No x86 build in this release.
 
 Give the signed bundle and [first installation prompt](PROMPTS.md) to a trusted assistant. It must ask for the HTTPS domain, first admin login and password readiness before starting. Enter the password only in a private terminal.
 

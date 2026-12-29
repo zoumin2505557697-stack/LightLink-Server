@@ -1,5 +1,10 @@
 # 更新记录 · Changelog
 
+## [0.1.0-r183](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/tag/v0.1.0-r183) · 2026-12-29
+
+- Linux ARM64 新建空间安装包。已在独立环境验证建站、管理员登录、备份与恢复。请勿覆盖现有部署。
+- For fresh Linux ARM64 installations only. Setup, administrator login, backup and restore were tested in isolation. Do not overwrite an existing deployment.
+
 ## [0.1.0-r169](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/tag/v0.1.0-r169) · 2026-12-29
 
 - Linux ARM64 首次安装。包含编译后的团队空间服务、数据库迁移和备份恢复工具。首次构建从上游获取依赖，不含官方后台或可选 Matrix 服务。
