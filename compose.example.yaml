@@ -1,0 +1,40 @@
+# Documentation only. Use the complete stack from a verified release.
+# 仅示例。不得直接用于现有空间。必须另行指定独立项目名。
+services:
+  db:
+    image: postgres:16.13-bookworm
+    environment:
+      POSTGRES_USER: lightlink
+      POSTGRES_DB: lightlink
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a new password privately}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lightlink -d lightlink"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  api:
+    image: ${LL_SPACE_API_IMAGE:?Requires verified server image}
+    pull_policy: never
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: lightlink
+      PGDATABASE: lightlink
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set a new password privately}
+      LL_ORIGIN: ${LL_ORIGIN:?Provide your HTTPS origin}
+      LL_PASSWORD_POLICY: production
+    secrets: [personal_calendar]
+    ports:
+      - "127.0.0.1:18082:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  db: {}
+secrets:
+  personal_calendar:
+    file: ${LL_PERSONAL_KEY_PATH:?Select calendar key file}
