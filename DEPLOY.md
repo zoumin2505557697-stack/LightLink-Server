@@ -1,6 +1,6 @@
 # 部署与验收 · Installation
 
-> 当前可完成第 1 步。后续步骤须等待与主机架构匹配的签名发行包。以包内 SELF_HOST_INSTALL.md 为准。
+> 0.1.0-r169 仅适用于 Linux ARM64 空白环境。需要 Docker Buildx 和网络。安装次序以包内 README.md 和 SELF_HOST_INSTALL.md 为准。
 
 使用 [AI 提示词](PROMPTS.md) 时，先确认 HTTPS 域名、首位管理员登录名和密码已在本地准备好。三项确认前不运行命令。创建管理员时，部署者在私有终端无回显输入两次密码，AI 不接触密码。
 
@@ -18,9 +18,36 @@ df -h .
 
 NAS 上检查目录权限、容器卷和反向代理的网络位置。云主机上只向成员开放所需的 HTTPS 入口。保留数据库在容器内部网络。示例假设反向代理运行在宿主机。若代理也在容器中，先核实隔离网络，避免将数据库或内部 API 直接暴露到公网。
 
-### 2　取得可信版本
+### 2　验签再解压 · Verify before extraction
 
-从 [Releases](https://github.com/zoumin2505557697-stack/LightLink-Server/releases) 选择标明支持本机架构的附件。核实独立渠道提供的公钥指纹和发行签名，确认清单覆盖全部文件，再按包内说明核对镜像 ID 和架构。缺少可信公钥或校验失败时停止。不要直接执行未验证的脚本。
+[安装包 / Bundle](https://www.conveylight.top/get/LightLink-Server-0.1.0-r169-linux-arm64.tar.gz) · [签名 / Signature](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r169/LightLink-Server-0.1.0-r169-linux-arm64.tar.gz.sig) · [公钥 / Public key](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r169/LightLink-Server-v1.pem) · [SHA-256](https://github.com/zoumin2505557697-stack/LightLink-Server/releases/download/v0.1.0-r169/SHA256SUMS.txt)
+
+官网提供完整安装包。若改用 GitHub 的六个分段，请在空目录按顺序合并后，再按下文验签。 / Use the full website download or join all six GitHub parts in an empty directory before verification.
+
+```sh
+cat LightLink-Server-0.1.0-r169-linux-arm64.tar.gz.part0[1-6] > LightLink-Server-0.1.0-r169-linux-arm64.tar.gz
+```
+
+先在[官网](https://www.conveylight.top/download/#server)独立核对公钥指纹。将四个附件放入新目录。以下命令适用于 Linux 和 OpenSSL 3。校验失败立即停止，不要运行任何安装命令。
+
+Compare the public key SHA-256 with the [official website](https://www.conveylight.top/en/download/#server) independently. Save the four assets in a fresh directory. On Linux with OpenSSL 3, stop on any error.
+
+```bash
+set -e
+test "$(uname -m)" = aarch64
+printf '%s  %s\n' 'e96dfab8c80870de7f6c588b3bcc30bb8885e4499f9f454ab743748c672000c9' 'LightLink-Server-v1.pem' | sha256sum -c -
+file=LightLink-Server-0.1.0-r169-linux-arm64.tar.gz
+openssl pkeyutl -verify -pubin -inkey LightLink-Server-v1.pem -rawin -in "$file" -sigfile "$file.sig"
+sha256sum -c SHA256SUMS.txt
+mkdir lightlink-install
+tar -xzf "$file" -C lightlink-install
+cd lightlink-install
+bash scripts/verify-install.sh "$PWD/../LightLink-Server-v1.pem"
+```
+
+现在阅读包内 README.md，使用指定 Docker 镜像和依赖版本。官方安装包不包含独立的 Matrix 服务。部署前先检查现有配置和数据卷。
+
+Read the included README.md before continuing. Check for existing volumes. The Matrix service is not bundled.
 
 ### 3　首次配置
 
@@ -35,7 +62,7 @@ NAS 上检查目录权限、容器卷和反向代理的网络位置。云主机�
 
 ## English
 
-Before running commands, the assistant must ask for the HTTPS domain, first admin login and local password readiness. Wait for all three answers. Enter the password twice privately at setup. Only step 1 is available until a signed release ships.
+Before running commands, the assistant must ask for the HTTPS domain, first admin login and local password readiness. Wait for all three answers. Enter the password twice privately at setup. This release supports fresh Linux ARM64 installations with internet access and Docker Buildx only.
 
 1. Use the read-only checks above on a clean Linux host or Docker-capable NAS. Plan dedicated volumes, an HTTPS hostname and separate backups. Keep PostgreSQL internal. The example assumes a host reverse proxy.
 2. Choose an official release for your architecture. Authenticate the signing key independently, verify the signed manifest and all files before executing scripts, then check image IDs. Stop on any mismatch.
